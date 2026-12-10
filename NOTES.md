@@ -1,0 +1,7 @@
+- `normalize_city` was case-sensitive and ignored common aliases for differently cased input.
+- `min_years` selected the last range number instead of the smallest accepted number.
+- `dedupe` compared raw company, title, and city strings with inconsistent casing.
+- Added case/whitespace-normalized dedupe keys and corrected fresher parsing.
+- Added `search(jobs, city=None, role_contains=None, fresher_only=True)` with newest-first sorting.
+- Added a dependency-free `GET /jobs` HTTP server; no framework dependency was necessary.
+- Did not add a frontend or deploy a public live URL; this submission completes the backend track.
