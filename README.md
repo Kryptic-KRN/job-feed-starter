@@ -9,3 +9,5 @@ Run the API: `python3 server.py`
 Endpoints:
 - `GET http://localhost:8000/jobs`
 - `GET http://localhost:8000/jobs?city=Pune&q=analyst`
+
+Frontend: open `http://localhost:8000/` after starting the server. It is a static, mobile-first fresher-job feed with city and search filters.

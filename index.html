@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Early Roles</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand" aria-label="Early Roles home">
+      <span class="brand-mark">ER</span>
+      <span>Early Roles</span>
+    </div>
+    <span class="job-count" id="jobCount">Loading</span>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="pageTitle">
+      <p class="eyebrow">Fresher opportunities</p>
+      <h1 id="pageTitle">Find your next role</h1>
+
+      <div class="filters" role="search">
+        <label class="search-field">
+          <span class="sr-only">Search roles</span>
+          <span aria-hidden="true" class="search-icon">⌕</span>
+          <input id="searchInput" type="search" placeholder="Search title or company" autocomplete="off">
+        </label>
+
+        <label class="city-field">
+          <span>City</span>
+          <select id="cityFilter">
+            <option value="">All cities</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="feed-section" aria-label="Job feed">
+      <div class="feed-heading">
+        <h2>Latest matches</h2>
+        <button id="clearFilters" type="button" hidden>Clear filters</button>
+      </div>
+      <div id="jobs" class="job-list" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <template id="jobTemplate">
+    <article class="job-card">
+      <div class="job-main">
+        <div>
+          <p class="company"></p>
+          <h3 class="title"></h3>
+        </div>
+        <a class="apply" href="#" target="_blank" rel="noopener noreferrer">View <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="job-meta">
+        <span class="location"></span>
+        <span class="experience"></span>
+        <span class="posted"></span>
+      </div>
+    </article>
+  </template>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

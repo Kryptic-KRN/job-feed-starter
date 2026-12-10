@@ -1,0 +1,105 @@
+:root {
+  --ink: #17211b;
+  --muted: #667268;
+  --paper: #f4f6f1;
+  --surface: #ffffff;
+  --line: #dfe5dc;
+  --green: #236a45;
+  --green-dark: #174d32;
+  --lime: #d8ed9d;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    linear-gradient(135deg, rgba(216, 237, 157, 0.22), transparent 28%),
+    var(--paper);
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+}
+
+button, input, select { font: inherit; }
+
+.topbar {
+  height: 64px;
+  padding: 0 max(20px, calc((100vw - 1120px) / 2));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+  background: rgba(244, 246, 241, 0.92);
+}
+
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 800; }
+.brand-mark {
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  color: white;
+  background: var(--green);
+  font-size: 12px;
+}
+.job-count { color: var(--muted); font-size: 13px; }
+
+main { min-height: calc(100vh - 64px); }
+.hero {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 56px 20px 40px;
+}
+.eyebrow { margin: 0 0 8px; color: var(--green); font-size: 13px; font-weight: 800; text-transform: uppercase; }
+h1 { margin: 0 0 28px; max-width: 700px; font-family: Georgia, "Times New Roman", serif; font-size: clamp(40px, 8vw, 72px); line-height: 0.95; letter-spacing: 0; }
+
+.filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 180px;
+  gap: 10px;
+}
+.search-field, .city-field {
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+}
+.search-field { gap: 10px; padding: 0 14px; }
+.search-icon { color: var(--green); font-size: 24px; transform: rotate(-20deg); }
+.search-field input { width: 100%; height: 50px; border: 0; outline: 0; background: transparent; color: var(--ink); }
+.city-field { position: relative; flex-direction: column; align-items: stretch; justify-content: center; padding: 5px 12px 3px; }
+.city-field span { color: var(--muted); font-size: 10px; font-weight: 800; text-transform: uppercase; }
+.city-field select { width: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); }
+
+.feed-section { border-top: 1px solid var(--line); background: rgba(255, 255, 255, 0.55); }
+.feed-heading { max-width: 1120px; height: 72px; margin: 0 auto; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; }
+.feed-heading h2 { margin: 0; font-size: 16px; }
+.feed-heading button { border: 0; background: transparent; color: var(--green); font-weight: 800; cursor: pointer; }
+.job-list { max-width: 1120px; margin: 0 auto; padding: 0 20px 48px; display: grid; gap: 10px; }
+.job-card { min-height: 144px; padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.job-main { display: flex; justify-content: space-between; gap: 16px; }
+.company { margin: 0 0 5px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.title { margin: 0; font-size: 20px; line-height: 1.25; }
+.apply { flex: 0 0 auto; align-self: start; height: 38px; display: inline-flex; align-items: center; gap: 6px; padding: 0 12px; border: 1px solid var(--green); border-radius: 6px; color: var(--green-dark); text-decoration: none; font-size: 13px; font-weight: 800; }
+.apply:hover { background: var(--lime); }
+.job-meta { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 8px; }
+.job-meta span { border: 1px solid var(--line); border-radius: 999px; padding: 7px 10px; color: var(--muted); font-size: 12px; }
+.job-meta .location { color: var(--green-dark); background: #edf5df; }
+.empty { padding: 44px 20px; border: 1px dashed #bdc7b8; border-radius: 8px; text-align: center; color: var(--muted); }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+
+@media (max-width: 640px) {
+  .topbar { height: 58px; }
+  .job-count { max-width: 90px; text-align: right; }
+  .hero { padding-top: 36px; }
+  h1 { margin-bottom: 22px; }
+  .filters { grid-template-columns: 1fr; }
+  .city-field { min-height: 58px; }
+  .feed-heading { height: 64px; }
+  .job-list { grid-template-columns: 1fr; }
+  .job-card { min-height: 152px; }
+  .title { font-size: 18px; }
+}

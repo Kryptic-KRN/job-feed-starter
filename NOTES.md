@@ -4,4 +4,5 @@
 - Added case/whitespace-normalized dedupe keys and corrected fresher parsing.
 - Added `search(jobs, city=None, role_contains=None, fresher_only=True)` with newest-first sorting.
 - Added a dependency-free `GET /jobs` HTTP server; no framework dependency was necessary.
-- Did not add a frontend or deploy a public live URL; this submission completes the backend track.
+- Added a static, mobile-first frontend with city and title/company search filters.
+- Threw away framework dependencies; the existing server and GitHub Pages can serve static files directly.
